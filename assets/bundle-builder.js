@@ -24,6 +24,21 @@ class BundleBuilderComponent extends Component {
     this.#parseProductData();
     this.#updateUI();
     this.#initTabArrows();
+    this.#initKeyboardNav();
+  }
+
+  // --- Keyboard Navigation (WCAG 2.1.1) ---
+
+  #initKeyboardNav() {
+    this.querySelectorAll('.bundle-card').forEach((card) => {
+      card.addEventListener('keydown', (e) => {
+        if (!(e instanceof KeyboardEvent)) return;
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          card.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+        }
+      });
+    });
   }
 
   // --- Configuration ---
