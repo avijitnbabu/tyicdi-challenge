@@ -195,6 +195,11 @@ bundle-builder-component {
   color: var(--xinzuo-accent-text, #000000);
 }
 
+.bundle-tabs__tab:focus-visible {
+  outline: 3px solid #FFD380;
+  outline-offset: 3px;
+}
+
 .bundle-tabs__count {
   font-size: 11px;
   opacity: 0.65;
@@ -232,6 +237,11 @@ bundle-builder-component {
   transform: translateY(-2px);
 }
 
+/* WCAG 2.4.7 Focus Visible — keyboard focus ring */
+.bundle-card:focus-visible {
+  outline: 3px solid #FFD380;
+  outline-offset: 3px;
+}
 
 /* Selected State */
 .bundle-card--selected {
@@ -548,6 +558,11 @@ bundle-builder-component {
 .bundle-summary__cta:disabled {
   opacity: 0.5;
   cursor: not-allowed;
+}
+
+.bundle-summary__cta:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
 }
 
 .bundle-summary__cta--shake {
